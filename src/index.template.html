@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>해모비 인스타그램 대시보드 · @_hamoby</title>
-<meta name="description" content="@_hamoby 인스타그램 분석 및 성장 대시보드 — 콘텐츠 분석, 경쟁계정 4곳 분석, 비교분석, 실행 체크리스트">
+<meta name="description" content="@_hamoby 인스타그램 분석 및 성장 대시보드 — 콘텐츠 분석, 경쟁계정 분석, 비교분석, 2027년 성장·수익 시뮬레이션, 실행 체크리스트">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <script>/*__CHARTJS__*/</script>
 <style>
@@ -252,7 +252,33 @@
   footer{padding:26px 0 50px;color:var(--muted);font-size:11.5px}
   footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
+  /* ---------- forecast (2027 simulation) ---------- */
+  .scn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .scn{padding:18px;border-top:3px solid var(--line-strong)}
+  .scn.steady{border-top-color:var(--teal)}
+  .scn.jump{border-top-color:var(--coral)}
+  .scn .kicker{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .scn h3{margin:4px 0 0;font-size:18px;font-weight:800;letter-spacing:-.03em}
+  .scn .target{margin-top:2px;font-size:13px;font-weight:800;color:var(--ink)}
+  .scn .sum{margin:9px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  .scn .annual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+  .scn .annual .stat .v{font-size:13px;line-height:1.3;letter-spacing:-.02em}
+  .scn .annualnote{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .grp td{background:#fbfaf7;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 14px}
+  .total td{background:#fffdf9;font-weight:800;border-top:1px solid var(--line-strong)}
+  .lever{display:flex;gap:13px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .lever .n{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--coral-soft);color:#b23a24}
+  .lever:nth-child(2) .n{background:var(--teal-soft);color:#1f5b4f}
+  .lever:nth-child(3) .n{background:var(--gold-soft);color:#8a6d0b}
+  .lever h4{margin:0 0 4px;font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .lever p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  .lever .kpi{margin-top:7px;font-size:11.5px;font-weight:800;color:var(--teal)}
+  .warn{border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 12px 12px 0;padding:11px 13px;font-size:12.5px;color:#6b5308;line-height:1.6}
+  .checks{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2)}
+  .checks li{margin:5px 0}
+
   @media (max-width:900px){
+    .scn-grid{grid-template-columns:1fr}
     .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
     .comp-grid{grid-template-columns:1fr}
@@ -467,6 +493,58 @@
     <div class="grid g2" id="season-grid" style="margin-top:14px"></div>
   </section>
 
+  <section class="panel" id="tab-forecast" role="tabpanel" aria-labelledby="t-forecast">
+    <div class="sec-head"><span class="num">01</span><h2>2027년 성장 · 수익 시뮬레이션</h2><p>5만 안정안 vs 6~7만 점프안 · 추정치</p></div>
+    <div class="card notes" id="forecast-lede"></div>
+    <div class="kpi-grid" id="forecast-basis" style="margin-top:14px"></div>
+
+    <div class="sec-head"><span class="num">02</span><h2>기본안 vs 점프안</h2><p>같은 계정, 두 갈래 계산</p></div>
+    <div class="scn-grid" id="forecast-scenarios"></div>
+
+    <div class="sec-head"><span class="num">03</span><h2>분기별 성장 · 수익 예측</h2><p>선 = 팔로워 · 막대 = 월 수익(중간값)</p></div>
+    <div class="grid g2">
+      <div class="card chart-card">
+        <h3>팔로워 성장</h3>
+        <p class="sub">2026년 12월 3.5만 → 2027년 12월</p>
+        <div class="chart-box"><canvas id="ch-fc-followers"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h3>월 수익</h3>
+        <p class="sub">분기 중간값 · 점선은 2026년 11월 실적(500만+)</p>
+        <div class="chart-box"><canvas id="ch-fc-revenue"></canvas></div>
+      </div>
+    </div>
+
+    <div class="sec-head"><span class="num">04</span><h2>분기별 상세</h2><p>공구 건수 × 건당 수익 = 월 수익</p></div>
+    <div class="card table-card">
+      <div class="tbl-scroll">
+        <table style="min-width:920px">
+          <thead><tr><th>분기</th><th>기말 팔로워</th><th>공구 건수</th><th class="num">건당 수익(추정)</th><th class="num">월 수익(추정)</th><th>이 분기의 운전</th></tr></thead>
+          <tbody id="forecast-rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="sub" style="margin:10px 2px 0;font-size:12px;color:var(--muted)" id="forecast-note"></p>
+
+    <div class="sec-head"><span class="num">05</span><h2>계산 근거</h2><p>어디서 나온 숫자인가</p></div>
+    <div class="grid g3" id="forecast-math"></div>
+
+    <div class="sec-head"><span class="num">06</span><h2>점프안이 성립하는 조건</h2><p>바이럴 · 비팔로워 유입 · 순증</p></div>
+    <div class="grid g3" id="forecast-conditions"></div>
+    <div class="warn" id="forecast-risk" style="margin-top:12px"></div>
+
+    <div class="sec-head"><span class="num">07</span><h2>수익 레버 3종</h2><p>건수보다 건당 수익</p></div>
+    <div class="grid" id="forecast-levers" style="gap:10px"></div>
+
+    <div class="sec-head"><span class="num">08</span><h2>두 안을 한 표로</h2><p>같은 판매량, 다른 수익</p></div>
+    <div class="card table-card">
+      <div class="tbl-scroll"><table class="cmp bm" id="forecast-compare"></table></div>
+    </div>
+
+    <div class="sec-head"><span class="num">09</span><h2>그래서 어느 쪽을 고를까</h2><p>하한은 기본안, 상단은 점프안</p></div>
+    <div class="card notes" id="forecast-verdict"></div>
+  </section>
+
   <section class="panel" id="tab-actions" role="tabpanel" aria-labelledby="t-actions">
     <div class="sec-head"><span class="num">01</span><h2>지금 당장 개선할 것</h2><p>체크하면 이 브라우저에 저장됩니다</p></div>
     <div class="card prog-card">
@@ -509,6 +587,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     { id:"competitors", label:"경쟁계정 분석" },
     { id:"compare",     label:"비교분석" },
     { id:"season",      label:"시즌 가이드" },
+    { id:"forecast",    label:"2027 시뮬레이션" },
     { id:"actions",     label:"실행 체크리스트" }
   ];
 
@@ -548,6 +627,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     safe("competitors", renderCompetitors);
     safe("compare", renderCompare);
     safe("season", renderSeason);
+    safe("forecast", renderForecast);
     safe("actions", renderActions);
     safe("action-bind", bindActions);
     safe("notes", renderNotes);
@@ -580,7 +660,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     document.getElementById("hero-lede").textContent =
       p.name + " · " + D.meta.period.label + " 성과와 콘텐츠 개선안, 유사 경쟁계정 " + simN +
       "곳 · 벤치마크 " + bmN + "곳" + (refN? " · 새로 발굴한 참고 계정 " + refN + "곳" : "") +
-      (expN? " · 식품·패션 확장 벤치마크 " + expN + "곳" : "") + " 분석, 그리고 지금 바로 실행할 개선안을 한 화면에 정리했습니다.";
+      (expN? " · 식품·패션 확장 벤치마크 " + expN + "곳" : "") + " 분석, 그리고 지금 바로 실행할 개선안과 2027년 성장·수익 시뮬레이션(기본안 5만 · 점프안 6~7만)을 한 화면에 정리했습니다.";
     document.getElementById("hero-chips").innerHTML = [
       '<span class="chip on">기준일 <b>'+esc(D.meta.generatedAt)+'</b></span>',
       '<span class="chip">팔로워 <b>'+esc(p.followersDisplay)+'</b></span>',
@@ -640,7 +720,8 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     }
     var plan = {
       overview: [chartReach, chartEngagement, chartHours],
-      content: [chartFormats, chartTop, chartAds]
+      content: [chartFormats, chartTop, chartAds],
+      forecast: [chartForecastFollowers, chartForecastRevenue]
     }[id] || [];
     plan.forEach(function(fn){ if(!made[id]) fn(); });
     made[id] = true;
@@ -959,6 +1040,141 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
             '<span style="color:var(--muted)">'+esc(it.hook)+'</span></li>';
         }).join("")+'</ul></article>';
     }).join("");
+  }
+
+  /* ---------- forecast (2027) ---------- */
+  function renderForecast(){
+    var f = D.forecast;
+    if(!f) return;
+    document.getElementById("forecast-lede").innerHTML =
+      '<h3>'+esc(f.title)+'</h3>'+
+      '<p style="margin:6px 0 0;color:var(--ink-2);font-size:13px">'+esc(f.lede)+'</p>'+
+      '<p style="margin:8px 0 0;color:var(--muted);font-size:12px">'+esc(f.disclaimer)+'</p>';
+
+    document.getElementById("forecast-basis").innerHTML = f.basis.items.map(function(b){
+      return '<div class="card kpi"><div class="label">'+esc(b.label)+'</div>'+
+        '<div class="val" style="font-size:23px">'+esc(b.value)+'</div>'+
+        '<div class="note">'+esc(b.note)+'</div></div>';
+    }).join("");
+
+    document.getElementById("forecast-scenarios").innerHTML = f.scenarios.map(function(s){
+      return '<article class="card scn '+esc(s.tone)+'">'+
+        '<div class="kicker">'+esc(s.tagline)+'</div>'+
+        '<h3>'+esc(s.name)+'</h3>'+
+        '<div class="target">'+esc(s.target)+'</div>'+
+        '<p class="sum">'+esc(s.summary)+'</p>'+
+        '<div class="annual">'+
+          '<div class="stat"><div class="k">연말 팔로워</div><div class="v">'+esc(s.annual.followers)+'</div></div>'+
+          '<div class="stat"><div class="k">월평균 수익</div><div class="v">'+esc(s.annual.monthlyAvg)+'</div></div>'+
+          '<div class="stat"><div class="k">연 수익</div><div class="v">'+esc(s.annual.revenue)+'</div></div>'+
+        '</div>'+
+        '<p class="annualnote">'+esc(s.annual.note)+'</p>'+
+      '</article>';
+    }).join("");
+
+    var rows = "";
+    f.scenarios.forEach(function(s, si){
+      rows += '<tr class="grp"><td colspan="6">'+esc(s.name)+' — '+esc(s.target)+'</td></tr>';
+      s.quarters.forEach(function(q){
+        rows += '<tr>'+
+          '<td style="font-weight:700;white-space:nowrap">'+esc(q.label)+'</td>'+
+          '<td style="white-space:nowrap">'+esc(q.followers)+'</td>'+
+          '<td>'+esc(q.gongu)+'</td>'+
+          '<td class="num">'+esc(q.perDeal)+'</td>'+
+          '<td class="num" style="color:'+(si===0?'#1f5b4f':'#b23a24')+'">'+esc(q.revenue)+'</td>'+
+          '<td style="color:var(--muted);font-size:12px;min-width:280px">'+esc(q.driver)+'</td></tr>';
+      });
+      rows += '<tr class="total"><td>연간</td><td>'+esc(s.annual.followers)+'</td>'+
+        '<td colspan="2">월평균 '+esc(s.annual.monthlyAvg)+'</td>'+
+        '<td class="num">'+esc(s.annual.revenue)+'</td>'+
+        '<td style="font-size:12px;color:var(--muted);font-weight:600">'+esc(s.annual.note)+'</td></tr>';
+    });
+    document.getElementById("forecast-rows").innerHTML = rows;
+    document.getElementById("forecast-note").textContent =
+      "→ 월 수익 = 월 공구 건수 × 건당 수익(추정). 기본안은 건당을 63만 원(11월 실적)에서 90~100만 원으로, 점프안은 80만 원에서 120~150만 원으로 올리는 가정입니다. 연간 값은 분기 하단·상단의 평균입니다.";
+
+    document.getElementById("forecast-math").innerHTML = f.math.items.map(function(m){
+      return '<div class="insight"><div class="tagline">'+esc(m.k)+'</div>'+
+        '<h3>'+esc(m.v)+'</h3><p>'+esc(m.body)+'</p></div>';
+    }).join("");
+
+    document.getElementById("forecast-conditions").innerHTML = f.conditions.items.map(function(c){
+      return '<article class="card" style="padding:16px">'+
+        '<div style="font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em">'+esc(c.label)+'</div>'+
+        '<div style="font-size:17px;font-weight:800;letter-spacing:-.03em;margin:4px 0 6px">'+esc(c.value)+'</div>'+
+        '<p style="margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.6">'+esc(c.note)+'</p></article>';
+    }).join("");
+    document.getElementById("forecast-risk").textContent = f.conditions.risk;
+
+    document.getElementById("forecast-levers").innerHTML =
+      '<p class="sub" style="margin:0 0 4px;font-size:12.5px;color:var(--muted)">'+esc(f.levers.lede)+'</p>'+
+      f.levers.items.map(function(l){
+        return '<div class="lever"><div class="n">'+esc(l.n)+'</div><div>'+
+          '<h4>'+esc(l.title)+'</h4><p>'+esc(l.body)+'</p>'+
+          '<div class="kpi">목표 · '+esc(l.kpi)+'</div></div></div>';
+      }).join("");
+
+    var cmp = f.compare;
+    document.getElementById("forecast-compare").innerHTML =
+      '<thead><tr>'+cmp.columns.map(function(c){ return '<th>'+esc(c)+'</th>'; }).join("")+'<th>읽는 법</th></tr></thead>'+
+      '<tbody>'+cmp.rows.map(function(r){
+        return '<tr><td>'+esc(r.metric)+'</td>'+
+          '<td class="bm-me" style="font-weight:700">'+esc(r.steady)+'</td>'+
+          '<td class="bm-gap" style="font-weight:700">'+esc(r.jump)+'</td>'+
+          '<td style="color:var(--muted);font-size:12px">'+esc(r.note)+'</td></tr>';
+      }).join("")+'</tbody>';
+
+    document.getElementById("forecast-verdict").innerHTML =
+      '<h3>'+esc(f.verdict.title)+'</h3>'+
+      '<p style="margin:6px 0 10px;color:var(--ink-2);font-size:13px">'+esc(f.verdict.body)+'</p>'+
+      '<ul class="checks">'+f.verdict.checks.map(function(c){ return '<li>'+esc(c)+'</li>'; }).join("")+'</ul>';
+  }
+
+  function chartForecastFollowers(){
+    var f = D.forecast, sc = f.scenarios;
+    var labels = ["2026.12"].concat(sc[0].quarters.map(function(q){ return q.label.split(" ")[0]; }));
+    function series(s){
+      var a = [f.startFollowers];
+      s.quarters.forEach(function(q){ a.push(q.followersMid); });
+      return a;
+    }
+    new (C())(document.getElementById("ch-fc-followers"), {
+      type:"line",
+      data:{ labels:labels, datasets:[
+        { label:sc[0].name, data:series(sc[0]), borderColor:"#2f7d6d", backgroundColor:"rgba(47,125,109,.10)",
+          fill:true, tension:.32, borderWidth:2.5, pointRadius:3.5, pointBackgroundColor:"#2f7d6d" },
+        { label:sc[1].name, data:series(sc[1]), borderColor:"#e4573d", backgroundColor:"rgba(228,87,61,.10)",
+          fill:true, tension:.32, borderWidth:2.5, pointRadius:3.5, pointBackgroundColor:"#e4573d" }
+      ] },
+      options:{ responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{ position:"bottom", labels:{ boxWidth:9, boxHeight:9, usePointStyle:true, pointStyle:"circle", font:{size:12,family:"inherit"} } },
+          tooltip:{ callbacks:{ label:function(c){ return " "+c.dataset.label+" "+(c.raw/10000).toFixed(1)+"만"; } } } },
+        scales:{ y:{ suggestedMin:30000, suggestedMax:70000, grid:{color:"#f1eee7"},
+            ticks:{ font:{size:11}, callback:function(v){ return (v/10000)+"만"; } } },
+          x:{ grid:{display:false}, ticks:{ font:{size:11.5} } } } }
+    });
+  }
+
+  function chartForecastRevenue(){
+    var f = D.forecast, sc = f.scenarios;
+    var labels = sc[0].quarters.map(function(q){ return q.label.split(" ")[0]; });
+    new (C())(document.getElementById("ch-fc-revenue"), {
+      type:"bar",
+      data:{ labels:labels, datasets:[
+        { label:sc[0].name, data:sc[0].quarters.map(function(q){ return q.revenueMid; }),
+          backgroundColor:"#2f7d6d", borderRadius:7, maxBarThickness:42 },
+        { label:sc[1].name, data:sc[1].quarters.map(function(q){ return q.revenueMid; }),
+          backgroundColor:"#e4573d", borderRadius:7, maxBarThickness:42 },
+        { type:"line", label:"2026년 11월 실적", data:labels.map(function(){ return 500; }),
+          borderColor:"#c9a227", borderDash:[5,4], borderWidth:1.8, pointRadius:0, fill:false }
+      ] },
+      options:{ responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{ position:"bottom", labels:{ boxWidth:9, boxHeight:9, usePointStyle:true, pointStyle:"circle", font:{size:12,family:"inherit"} } },
+          tooltip:{ callbacks:{ label:function(c){ return " "+c.dataset.label+" "+num(c.raw)+"만 원"; } } } },
+        scales:{ y:{ beginAtZero:true, grid:{color:"#f1eee7"},
+            ticks:{ font:{size:11}, callback:function(v){ return num(v)+"만"; } } },
+          x:{ grid:{display:false}, ticks:{ font:{size:11.5} } } } }
+    });
   }
 
   /* ---------- actions ---------- */
