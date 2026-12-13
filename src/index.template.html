@@ -6,8 +6,7 @@
 <title>해모비 인스타그램 대시보드 · @_hamoby</title>
 <meta name="description" content="@_hamoby 인스타그램 분석 및 성장 대시보드 — 콘텐츠 분석, 경쟁계정 4곳 분석, 비교분석, 실행 체크리스트">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>/*__CHARTJS__*/</script>
 <style>
   :root{
     --bg:#f4f2ee;
@@ -579,7 +578,19 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
   /* ---------- charts ---------- */
   var made = {};
   function initChartsFor(id){
-    if(!D || !window.Chart) return;
+    if(!D) return;
+    if(!window.Chart){
+      document.querySelectorAll("#tab-"+id+" .chart-box").forEach(function(box){
+        if(!box.querySelector(".chart-fallback")){
+          var p=document.createElement("p");
+          p.className="chart-fallback sub";
+          p.style.cssText="margin:0;position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px";
+          p.textContent="차트를 그리지 못했습니다(스크립트 차단). 수치는 위 카드와 아래 표에 그대로 있습니다.";
+          box.appendChild(p);
+        }
+      });
+      return;
+    }
     var plan = {
       overview: [chartReach, chartEngagement, chartHours],
       content: [chartFormats, chartTop, chartAds]
