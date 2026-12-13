@@ -281,7 +281,7 @@
   <div class="wrap">
     <div class="eyebrow">Instagram Analytics · Growth Dashboard</div>
     <h1>해모비 인스타그램<br>분석 · 성장 대시보드</h1>
-    <p class="lede" id="hero-lede">@_hamoby 계정의 최근 30일 성과, 콘텐츠 개선안, 경쟁 계정 4곳 분석, 그리고 지금 바로 실행할 개선안을 한 화면에 정리했습니다.</p>
+    <p class="lede" id="hero-lede">@_hamoby 계정의 최근 30일 성과, 콘텐츠 개선안, 경쟁·벤치마크 계정 분석, 그리고 지금 바로 실행할 개선안을 한 화면에 정리했습니다.</p>
     <div class="chips" id="hero-chips"></div>
   </div>
 </header>
@@ -416,7 +416,7 @@
   </section>
 
   <section class="panel" id="tab-competitors" role="tabpanel" aria-labelledby="t-competitors">
-    <div class="sec-head"><span class="num">01</span><h2>경쟁계정 분석</h2><p>사용자 지정 11곳 · 2026-12-14 확인</p></div>
+    <div class="sec-head"><span class="num">01</span><h2>경쟁계정 분석</h2><p>A조 지정 5 · B조 벤치마크 6 · C조 새 발굴 3 · D조 확장 3 · 2026-12-14 확인</p></div>
     <div class="card notes" style="margin-bottom:14px">
       <p style="margin:0;font-size:12.5px;color:var(--ink-2)" id="comp-intro"></p>
     </div>
@@ -438,7 +438,7 @@
       </div>
     </div>
 
-    <div class="sec-head"><span class="num">03</span><h2>그래서 무엇이 다른가</h2><p>11곳에서 반복 확인된 공통점</p></div>
+    <div class="sec-head"><span class="num">03</span><h2>그래서 무엇이 다른가</h2><p>17곳에서 반복 확인된 공통점</p></div>
     <div class="grid g2" id="compare-notes"></div>
   </section>
 
@@ -548,9 +548,12 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     var p = D.profile;
     var simN = D.competitors.filter(function(c){return c.group==="similar";}).length;
     var bmN = D.competitors.filter(function(c){return c.group==="benchmark";}).length;
+    var refN = D.competitors.filter(function(c){return c.group==="reference";}).length;
+    var expN = D.competitors.filter(function(c){return c.group==="expansion";}).length;
     document.getElementById("hero-lede").textContent =
       p.name + " · " + D.meta.period.label + " 성과와 콘텐츠 개선안, 유사 경쟁계정 " + simN +
-      "곳과 벤치마크 " + bmN + "곳 분석, 그리고 지금 바로 실행할 개선안을 한 화면에 정리했습니다.";
+      "곳 · 벤치마크 " + bmN + "곳" + (refN? " · 새로 발굴한 참고 계정 " + refN + "곳" : "") +
+      (expN? " · 식품·패션 확장 벤치마크 " + expN + "곳" : "") + " 분석, 그리고 지금 바로 실행할 개선안을 한 화면에 정리했습니다.";
     document.getElementById("hero-chips").innerHTML = [
       '<span class="chip on">기준일 <b>'+esc(D.meta.generatedAt)+'</b></span>',
       '<span class="chip">팔로워 <b>'+esc(p.followersDisplay)+'</b></span>',
@@ -768,13 +771,15 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     var g = c.gongu || {};
     var accent = c.group==="benchmark" ? {bg:"#f0ecfb", fg:"#4f3b9c"} : {bg:"#fdece8", fg:"#b23a24"};
     var g30 = g.recent30d;
-    var gonguLine = (typeof g30 === "number")
-      ? ("30일 "+g30+"건" + (typeof g.recent90d === "number" ? (" · 90일 "+g.recent90d+"건") : ""))
-      : (g30 ? ("30일 "+g30) : "30일 미확인");
+    var gonguLine = g.basis
+      ? g.basis
+      : ((typeof g30 === "number")
+        ? ("30일 "+g30+"건" + (typeof g.recent90d === "number" ? (" · 90일 "+g.recent90d+"건") : ""))
+        : (g30 ? ("30일 "+g30) : "미확인"));
     return '<article class="card comp">'+
       '<div class="comp-head"><div class="avatar" style="background:'+accent.bg+';color:'+accent.fg+'">'+esc(initial)+'</div><div style="min-width:0">'+
         '<h3>'+esc(c.name)+(c.verified==="인증됨"?'<span class="verify">인증</span>':'')+'</h3>'+
-        '<div class="handle">'+esc(c.handle)+' · 게시물 1개당 팔로워 '+num(c.followersPerPost)+'명</div></div></div>'+
+        '<div class="handle">'+esc(c.handle)+(c.followersPerPost?' · 게시물 1개당 팔로워 '+num(c.followersPerPost)+'명(참고치)':'')+'</div></div></div>'+
       '<div class="stat-row">'+
         '<div class="stat"><div class="k">팔로워</div><div class="v">'+esc(c.followersDisplay)+'</div></div>'+
         '<div class="stat"><div class="k">게시물</div><div class="v">'+num(c.posts)+'</div></div>'+
@@ -808,10 +813,12 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
   function renderCompetitors(){
     document.getElementById("comp-intro").textContent = D.meta.competitorBrief;
     var groups = D.competitorGroups || {};
-    var order = ["similar","benchmark"];
+    var order = ["similar","benchmark","reference","expansion"];
+    var badge = {similar:"A", benchmark:"B", reference:"C", expansion:"D"};
     var html = order.filter(function(k){ return groups[k]; }).map(function(key){
       var list = D.competitors.filter(function(c){ return c.group===key; });
-      return '<div class="group-head"><span class="badge">'+esc(key==="similar"?"A":"B")+'</span>'+
+      if(!list.length) return "";
+      return '<div class="group-head"><span class="badge">'+esc(badge[key]||"")+'</span>'+
         '<h2>'+esc(groups[key].label)+' · '+list.length+'곳</h2><p>'+esc(groups[key].desc)+'</p></div>'+
         '<div class="comp-grid">'+list.map(compCard).join("")+'</div>';
     }).join("");
@@ -844,11 +851,14 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     t2.innerHTML = bh + bb;
 
     var notes = [
+      { t:"따라할 것과 따라하지 말 것", b:"따라할 것 — 1인칭 '가게' 톤, 월간 일정, 스토리 예고, 구매 인증(폼), 그리고 육아템 신뢰 위에 식품·등원룩·라이프스타일로 넓히는 순서. 따라하지 말 것 — '댓글 남기면 링크 드릴게요' 같은 댓글→DM 유도(계정 정지 리스크) 하나뿐입니다. 식품·패션 확장은 따라하지 말 것이 아니라 목표입니다." },
       { t:"같은 문을 쓰는 계정들", b:"11곳 중 전문 자격·직업 권위를 내세우는 곳이 5곳(아동발달지도사 2·발달치료 경력 2·아나운서 1). 내 '아동·언어발달 지도사 1급'은 이제 희소한 무기가 아니라 이 영역의 기본값입니다." },
-      { t:"나만 없는 것 (의도 포함)", b:"월간 공구 일정(하이라이트·게시물)과 구매 인증 이벤트는 아직 없어 도입이 필요합니다. 반면 '댓글 키워드 → DM 링크'는 경쟁 계정 일부가 쓰지만 나는 계정 안전 원칙상 의도적으로 쓰지 않습니다." },
+      { t:"나만 없는 것 (의도 포함)", b:"월간 공구 일정(달력·하이라이트)과 링크 페이지의 '진행 중 공구' 목록이 없어 도입이 필요합니다. 구매 인증은 댓글이 아니라 스토리 + 프로필 링크 네이버폼으로 받습니다. 반면 '댓글 남기면 링크 DM' 유도는 계정 안전 원칙상 의도적으로 쓰지 않습니다." },
+      { t:"확장 3단계 로드맵 — 식품·패션은 목표", b:"① 지금: 교구·발달 코어 신뢰 굳히기(오가닉 카드뉴스·월간 일정·구매 인증 폼) → ② 다음: 아이 식품·등원룩/실내복 1~2건 테스트 → ③ 그다음: 엄마 라이프스타일(식품·패션). 다겨미네(15.9만)·주원맘(15.1만)·쭌맘(12.2만) 모두 이 순서로 넓혔습니다." },
       { t:"계정 안전 원칙 — 댓글→DM은 의도적 제외", b:"과거 '댓글 남기면 DM' 문구·영상으로 Meta 스팸 처리 — 게시물 2개 삭제·광고 제한. Meta 직원 통화에서 '한 번 걸리면 1년간 계정을 주시하고, 경고 후 같은 행동을 반복하면 계정 영구 비활성화 가능성' 안내를 받았습니다. 그래서 이 계정은 DM 자동화 대신 ① 스토리 링크 스티커·'12월 공구 일정' 하이라이트 고정 ② 프로필 링크(inpk.link/hamoby) 직접 안내 + 저장·공유 유도 ③ 키워드 강요 없는 공감·질문형 소통으로 갑니다." },
-      { t:"내가 이기는 지점", b:"게시물 1개당 팔로워 257명(11곳 중 2위, 1위 원이메이 262명과 5명 차), 팔로잉 235명의 순수 팔로워, 공개 반응률 3.59%. 콘텐츠 효율은 이미 증명됐고, 남은 것은 양과 전환 장치입니다." },
-      { t:"따라할 것과 따라하지 말 것", b:"따라할 것 — 1인칭 '가게' 톤, 월간 일정, 스토리 예고, 구매 인증. 따라하지 말 것 — 댓글→DM 링크(계정 안전 원칙상 제외), 식품·패션까지 넓히는 카테고리 확장. 내 축은 '발달 렌즘이 있는 육아 가게'입니다." }
+      { t:"내가 이기는 지점", b:"프로필 방문 1.0만 회에 외부 링크 클릭 6,075회(60.8%) — 방문 10명 중 6명이 링크를 누릅니다. 반응 중 41.8%가 비팔로워에서 나오고, 광고 없이 올린 카드뉴스가 1만~1.5만 조회를 냅니다. 콘텐츠 힘과 전환은 이미 증명됐고, 남은 것은 '다음 공구가 보이는 링크 페이지'와 구매 인증입니다." },
+      { t:"게시물 1개당 팔로워는 참고치", b:"팔로워÷게시물(257명, 원이메이 262명)은 저성과 게시물을 삭제·보관하면 분모가 줄어 높아지는 값입니다(어느 계정이나 가능). 그래서 순위·강점 근거로 쓰지 않고 표에 참고치로만 남겼습니다." },
+      { t:"톤은 '발달 렌즈가 있는 육아 가게'", b:"1인칭 가게 톤은 유지하되, 그 위에 식품·등원룩·라이프스타일로 넓혀 갑니다. 축은 '발달 렌즈로 고른 것' 하나만 유지하면 카테고리는 얼마든지 넓혀도 계정 정체성이 흔들리지 않습니다." }
     ];
     document.getElementById("compare-notes").innerHTML = notes.map(function(n){
       return '<div class="insight"><h3>'+esc(n.t)+'</h3><p>'+esc(n.b)+'</p></div>';
