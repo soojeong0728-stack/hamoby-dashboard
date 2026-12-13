@@ -638,7 +638,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/{"meta":{"title":"해모비 인스�
   function C(){ return window.Chart; }
 
   function chartReach(){
-    new C()(document.getElementById("ch-reach"), {
+    new (C())(document.getElementById("ch-reach"), {
       type:"doughnut",
       data:{ labels:D.reach.byType.map(function(x){return x.type;}),
         datasets:[{ data:D.reach.byType.map(function(x){return x.share;}),
@@ -649,7 +649,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/{"meta":{"title":"해모비 인스�
     });
   }
   function chartEngagement(){
-    new C()(document.getElementById("ch-engagement"), {
+    new (C())(document.getElementById("ch-engagement"), {
       type:"doughnut",
       data:{ labels:D.engagement.byType.map(function(x){return x.type;}),
         datasets:[{ data:D.engagement.byType.map(function(x){return x.share;}),
@@ -662,7 +662,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/{"meta":{"title":"해모비 인스�
   function chartHours(){
     document.getElementById("hours-note").textContent = "피크 " + D.activeHours.peak;
     var b = D.activeHours.buckets;
-    new C()(document.getElementById("ch-hours"), {
+    new (C())(document.getElementById("ch-hours"), {
       type:"bar",
       data:{ labels:b.map(function(x){return x.slot;}),
         datasets:[{ data:b.map(function(x){return x.value;}), borderRadius:8, maxBarThickness:54,
@@ -675,7 +675,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/{"meta":{"title":"해모비 인스�
   }
   function chartFormats(){
     var f = D.contentSummary.byFormat;
-    new C()(document.getElementById("ch-formats"), {
+    new (C())(document.getElementById("ch-formats"), {
       type:"bar",
       data:{ labels:f.map(function(x){return x.format;}),
         datasets:[{ data:f.map(function(x){return x.rate;}), borderRadius:8, maxBarThickness:48,
@@ -688,7 +688,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/{"meta":{"title":"해모비 인스�
   }
   function chartTop(){
     var top = D.contents.slice(0,8);
-    new C()(document.getElementById("ch-top"), {
+    new (C())(document.getElementById("ch-top"), {
       type:"bar",
       data:{ labels:top.map(function(c){ return c.title.length>18?c.title.slice(0,18)+"…":c.title; }),
         datasets:[{ data:top.map(function(c){return c.rate;}), borderRadius:7, maxBarThickness:22,
@@ -702,7 +702,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/{"meta":{"title":"해모비 인스�
   }
   function chartAds(){
     var cs = D.ads.profileVisit.campaigns;
-    new C()(document.getElementById("ch-ads"), {
+    new (C())(document.getElementById("ch-ads"), {
       type:"bar",
       data:{ labels:cs.map(function(c){ return c.title.length>14?c.title.slice(0,14)+"…":c.title; }),
         datasets:[{ data:cs.map(function(c){return c.costPerVisit;}), borderRadius:7, maxBarThickness:20,
