@@ -454,6 +454,12 @@
     <div class="grid g2" id="compare-notes"></div>
   </section>
 
+  <section class="panel" id="tab-season" role="tabpanel" aria-labelledby="t-season">
+    <div class="sec-head"><span class="num">01</span><h2>월별·시즌 공구 캘린더</h2><p>코어(교구·도서) + 소비재(먹거리·화장품·키즈패션)</p></div>
+    <div class="card notes" id="season-lede"></div>
+    <div class="grid g2" id="season-grid" style="margin-top:14px"></div>
+  </section>
+
   <section class="panel" id="tab-actions" role="tabpanel" aria-labelledby="t-actions">
     <div class="sec-head"><span class="num">01</span><h2>지금 당장 개선할 것</h2><p>체크하면 이 브라우저에 저장됩니다</p></div>
     <div class="card prog-card">
@@ -495,6 +501,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     { id:"content",     label:"콘텐츠 분석" },
     { id:"competitors", label:"경쟁계정 분석" },
     { id:"compare",     label:"비교분석" },
+    { id:"season",      label:"시즌 가이드" },
     { id:"actions",     label:"실행 체크리스트" }
   ];
 
@@ -533,6 +540,7 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     safe("content", renderContent);
     safe("competitors", renderCompetitors);
     safe("compare", renderCompare);
+    safe("season", renderSeason);
     safe("actions", renderActions);
     safe("action-bind", bindActions);
     safe("notes", renderNotes);
@@ -899,6 +907,26 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     ];
     document.getElementById("compare-notes").innerHTML = notes.map(function(n){
       return '<div class="insight"><h3>'+esc(n.t)+'</h3><p>'+esc(n.b)+'</p></div>';
+    }).join("");
+  }
+
+  /* ---------- season ---------- */
+  function renderSeason(){
+    var g = D.seasonGuide;
+    document.getElementById("season-lede").innerHTML = '<h3>'+esc(g.title)+'</h3>'+
+      '<p style="margin:6px 0 8px;color:var(--ink-2);font-size:13px">'+esc(g.lede)+'</p>'+
+      '<p style="margin:0;color:var(--muted);font-size:12px">'+esc(g.rule)+'</p>';
+    document.getElementById("season-grid").innerHTML = g.seasons.map(function(s){
+      return '<article class="card" style="padding:16px">'+
+        '<div style="display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px">'+
+          '<span class="badge" style="background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700">'+esc(s.period)+'</span>'+
+          '<h3 style="margin:0;font-size:15px">'+esc(s.theme)+'</h3></div>'+
+        '<ul style="margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-2)">'+
+        s.items.map(function(it){
+          return '<li style="margin-bottom:6px"><b>'+esc(it.name)+'</b>'+
+            ' <span style="color:var(--muted);font-size:11px">['+esc(it.cat)+']</span><br>'+
+            '<span style="color:var(--muted)">'+esc(it.hook)+'</span></li>';
+        }).join("")+'</ul></article>';
     }).join("");
   }
 
