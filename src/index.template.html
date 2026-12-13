@@ -828,9 +828,9 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
       return '<th>'+esc(c)+(i===0?'<span class="badge-me">나</span>':'')+'</th>';
     }).join("") + '</tr></thead>';
     var body = '<tbody>' + sim.rows.map(function(r){
-      var cells = '<td>'+esc(r.me)+'</td>' + r.values.map(function(v){ return '<td>'+esc(v)+'</td>'; }).join("");
+      var cells = '<td>'+esc(r.metric)+'</td><td>'+esc(r.me)+'</td>' + r.values.map(function(v){ return '<td>'+esc(v)+'</td>'; }).join("");
       return '<tr class="me">'+cells+'</tr>'+
-        '<tr><td style="border-right:1px solid var(--line)"></td><td colspan="'+(sim.columns.length-1)+'" style="padding-top:0;padding-bottom:12px">'+
+        '<tr><td style="border-right:1px solid var(--line)"></td><td colspan="'+(sim.values.length+1)+'" style="padding-top:0;padding-bottom:12px">'+
         '<span class="verdict">→ '+esc(r.verdict)+'</span></td></tr>';
     }).join("") + '</tbody>';
     t.innerHTML = head + body;
