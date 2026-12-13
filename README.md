@@ -139,7 +139,7 @@ python3 scripts/build.py
 
 ## 실행 체크리스트
 
-`actions[]` 16개 항목(오늘 4 · 이번 주 6 · 이번 달 3 · 다음 달 3).
+`actions[]` 17개 항목(오늘 4 · 이번 주 7 · 이번 달 3 · 다음 달 3).
 체크 상태는 브라우저 `localStorage`(`hamoby-actions-v1`)에 저장되며 서버로 보내지 않습니다.
 
 ## 자동 트래킹으로 확장하기
