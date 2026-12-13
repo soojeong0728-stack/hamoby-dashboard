@@ -431,14 +431,22 @@
       </div>
     </div>
 
-    <div class="sec-head"><span class="num">02</span><h2>벤치마크 6곳과의 갭 분석</h2><p>톤 · 구조 · 전환 방식</p></div>
+    <div class="sec-head"><span class="num">02</span><h2>확장 필터 — 내 실제 공구 성과</h2><p>교구 밖으로 넓혔을 때 통한 것과 안 통한 것</p></div>
+    <div class="card table-card">
+      <div class="tbl-scroll">
+        <table class="cmp bm" id="case-table"></table>
+      </div>
+    </div>
+    <div class="card notes" id="case-note"></div>
+
+    <div class="sec-head"><span class="num">03</span><h2>벤치마크 6곳과의 갭 분석</h2><p>톤 · 구조 · 전환 방식</p></div>
     <div class="card table-card">
       <div class="tbl-scroll">
         <table class="cmp bm" id="bm-table"></table>
       </div>
     </div>
 
-    <div class="sec-head"><span class="num">03</span><h2>그래서 무엇이 다른가</h2><p>17곳에서 반복 확인된 공통점</p></div>
+    <div class="sec-head"><span class="num">04</span><h2>그래서 무엇이 다른가</h2><p>17곳에서 반복 확인된 공통점</p></div>
     <div class="grid g2" id="compare-notes"></div>
   </section>
 
@@ -849,6 +857,18 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
         '<td class="bm-me">'+esc(r.me)+'</td><td class="bm-gap">'+esc(r.gap)+'</td></tr>';
     }).join("") + '</tbody>';
     t2.innerHTML = bh + bb;
+
+    var cases = D.expansionCases;
+    if(cases){
+      var ct = document.getElementById("case-table");
+      ct.innerHTML = '<thead><tr><th>제품</th><th>카테고리</th><th>결과</th><th>왜 그랬나</th></tr></thead><tbody>' +
+        cases.rows.map(function(r){
+          return '<tr><td style="font-weight:600">'+esc(r.product)+'</td><td>'+esc(r.category)+'</td>'+
+            '<td class="'+(r.result==="호조"?"bm-gap":"bm-me")+'">'+esc(r.result)+'</td><td>'+esc(r.why)+'</td></tr>';
+        }).join("") + '</tbody>';
+      document.getElementById("case-note").innerHTML = '<h3>'+esc(cases.title)+'</h3><ul>' +
+        cases.notes.map(function(n){return "<li>"+esc(n)+"</li>";}).join("") + '</ul>';
+    }
 
     var notes = [
       { t:"따라할 것과 따라하지 말 것", b:"따라할 것 — 1인칭 '가게' 톤, 월간 일정, 스토리 예고, 구매 인증(폼), 그리고 육아템 신뢰 위에 식품·등원룩·라이프스타일로 넓히는 순서. 따라하지 말 것 — '댓글 남기면 링크 드릴게요' 같은 댓글→DM 유도(계정 정지 리스크) 하나뿐입니다. 식품·패션 확장은 따라하지 말 것이 아니라 목표입니다." },
