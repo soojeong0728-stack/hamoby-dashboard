@@ -83,3 +83,15 @@ python3 scripts/build.py
 
 `index.html`은 Chart.js(CDN)·Pretendard(CDN)만 사용하는 단일 페이지입니다.
 프레임워크·빌드 도구 없이 `src/index.template.html` + `scripts/build.py`로 생성됩니다.
+
+## Pages 활성화 상태 메모 (2026-12-14)
+
+Pickle의 GitHub 연결 토큰에는 Pages API 권한이 없어 `POST /repos/{owner}/{repo}/pages`가 403으로 거부되었습니다.
+따라서 Pages는 **저장소 설정에서 직접 켜야 합니다**:
+
+1. https://github.com/soojeong0728-stack/hamoby-dashboard/settings/pages
+2. Source: **Deploy from a branch** → Branch: **main** / **/(root)** → **Save**
+3. 1~2분 뒤 https://soojeong0728-stack.github.io/hamoby-dashboard/ 에서 열립니다.
+
+워크플로로 배포하려면 `docs/pages-workflow.yml`을 `.github/workflows/pages.yml`로 옮기고,
+GitHub 앱 또는 토큰에 `workflows` 권한을 먼저 부여해야 합니다(현재는 push가 거부됩니다).
