@@ -277,7 +277,32 @@
   .checks{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2)}
   .checks li{margin:5px 0}
 
+  /* ---------- reel ideas ---------- */
+  .idea-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .idea{
+    padding:16px 18px 15px;display:flex;flex-direction:column;gap:8px;
+    border-top:3px solid var(--accent,var(--coral))
+  }
+  .idea-top{display:flex;align-items:center;gap:8px}
+  .idea-no{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .idea-area{
+    font-size:11.5px;font-weight:800;letter-spacing:-.01em;border-radius:999px;padding:3px 9px;
+    background:var(--accent-soft,var(--coral-soft));color:var(--accent-fg,#b23a24)
+  }
+  .idea-hook{margin:0;font-size:15px;font-weight:800;letter-spacing:-.025em;line-height:1.45}
+  .idea-hook::before{content:"\201C";color:var(--accent-fg,#b23a24);margin-right:1px}
+  .idea-hook::after{content:"\201D";color:var(--accent-fg,#b23a24);margin-left:1px}
+  .idea-body{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.62}
+  .idea-foot{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .idea-link{
+    font-size:11.5px;font-weight:700;border-radius:8px;padding:4px 9px;line-height:1.4;
+    background:var(--accent-soft,var(--coral-soft));color:var(--accent-fg,#b23a24)
+  }
+  .idea-link b{font-weight:800}
+  .idea-link.none{background:#f6f4ef;color:var(--muted);border:1px dashed var(--line-strong);font-weight:600}
+
   @media (max-width:900px){
+    .idea-grid{grid-template-columns:1fr}
     .scn-grid{grid-template-columns:1fr}
     .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -439,6 +464,13 @@
 
     <div class="sec-head"><span class="num">06</span><h2>해석</h2><p>데이터가 말하는 것</p></div>
     <div class="grid" id="insight-list" style="gap:10px"></div>
+
+    <div class="sec-head"><span class="num">07</span><h2 id="reel-ideas-title">다음 릴스 아이디어 8선</h2><p>세 돌 타깃 · 영역별 1편씩</p></div>
+    <div class="card notes" style="margin-bottom:12px">
+      <p style="margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.65" id="reel-ideas-lede"></p>
+      <p style="margin:9px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6" id="reel-ideas-note"></p>
+    </div>
+    <div class="idea-grid" id="reel-ideas"></div>
   </section>
 
   <section class="panel" id="tab-competitors" role="tabpanel" aria-labelledby="t-competitors">
@@ -870,6 +902,40 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/null/*__END_FALLBACK__*/;
     document.getElementById("insight-list").innerHTML = D.insights.map(function(i){
       return '<div class="insight '+(i.level==="mid"?"mid":"")+'">'+
         '<div class="tagline">'+esc(i.tag)+'</div><h3>'+esc(i.title)+'</h3><p>'+esc(i.body)+'</p></div>';
+    }).join("");
+
+    /* 다음 릴스 아이디어 8선 */
+    var ri = D.reelIdeas;
+    if(!ri || !ri.items || !ri.items.length) return;
+    if(ri.title) document.getElementById("reel-ideas-title").textContent = ri.title;
+    document.getElementById("reel-ideas-lede").textContent = ri.lede || "";
+    document.getElementById("reel-ideas-note").textContent = ri.note || "";
+    var ACCENTS = [
+      {a:"#e4573d", s:"#fdece8", f:"#b23a24"},
+      {a:"#2f7d6d", s:"#e8f3f0", f:"#1f5b4f"},
+      {a:"#c9a227", s:"#fbf3d9", f:"#8a6d0b"},
+      {a:"#6a54b8", s:"#eeeaf9", f:"#4f3b9c"}
+    ];
+    document.getElementById("reel-ideas").innerHTML = ri.items.map(function(it,i){
+      var c = ACCENTS[i % ACCENTS.length];
+      var link;
+      if(it.connectKind === "gongu" && it.connect){
+        link = '<span class="idea-link">연결 공구 · <b>'+esc(it.connect)+'</b>'+
+          (it.connectWhen?' · <b>'+esc(it.connectWhen)+'</b>':'')+'</span>';
+      } else if(it.connect){
+        link = '<span class="idea-link">연결 · <b>'+esc(it.connect)+'</b>'+
+          (it.connectWhen?' · <b>'+esc(it.connectWhen)+'</b>':'')+'</span>';
+      } else {
+        link = '<span class="idea-link none">공구 연결 없음 · 오가닉 전용</span>';
+      }
+      return '<article class="card idea" style="--accent:'+c.a+';--accent-soft:'+c.s+';--accent-fg:'+c.f+'">'+
+        '<div class="idea-top"><span class="idea-no">'+
+          ("0"+(it.no||i+1)).slice(-2)+'</span>'+
+        '<span class="idea-area">'+esc(it.area)+'</span></div>'+
+        '<h3 class="idea-hook">'+esc(it.hook)+'</h3>'+
+        '<p class="idea-body">'+esc(it.body)+'</p>'+
+        '<div class="idea-foot">'+link+'</div>'+
+        '</article>';
     }).join("");
   }
 
