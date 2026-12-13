@@ -517,18 +517,35 @@ window.__HAMOBY_FALLBACK__ = /*__FALLBACK__*/{"meta":{"title":"해모비 인스�
   function pct(n){ return (n==null?"-":Number(n).toFixed(1).replace(/\.0$/,"")+"%"); }
 
   /* ---------- data load ---------- */
+  var FAILS = [];
+  function safe(name, fn){
+    try{ fn(); }
+    catch(e){ FAILS.push(name+" · "+(e && e.message ? e.message : e)); if(window.console) console.error("[dashboard] "+name, e); }
+  }
+  function reportFails(){
+    if(!FAILS.length) return;
+    var box = document.createElement("div");
+    box.className = "card notes";
+    box.style.marginTop = "14px";
+    box.innerHTML = '<h3>일부 영역을 그리지 못했습니다</h3><ul>'+
+      FAILS.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join("")+'</ul>'+
+      '<p style="margin:8px 0 0;color:var(--muted);font-size:12px">데이터 파일 형식을 확인해 주세요.</p>';
+    document.getElementById("main").appendChild(box);
+  }
+
   function boot(data){
     D = data;
-    renderHero();
-    renderTabs();
-    renderOverview();
-    renderContent();
-    renderCompetitors();
-    renderCompare();
-    renderActions();
-    bindActions();
-    renderNotes();
-    initChartsFor("overview");
+    safe("hero", renderHero);
+    safe("tabs", renderTabs);
+    safe("overview", renderOverview);
+    safe("content", renderContent);
+    safe("competitors", renderCompetitors);
+    safe("compare", renderCompare);
+    safe("actions", renderActions);
+    safe("action-bind", bindActions);
+    safe("notes", renderNotes);
+    safe("charts", function(){ initChartsFor("overview"); });
+    reportFails();
   }
 
   function load(){
